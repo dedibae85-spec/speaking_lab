@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Dosen — Speaking Lab by Dedi Aco</title>
+<style>:root{--cream:#f7f1e5;--paper:#fffdf7;--ink:#20302e;--muted:#66736f;--teal:#14665c;--teal2:#0d4a43;--terra:#c45a32;--line:#e3d8c4;--soft:#eaf2ee;--warn:#fff3d9;--bad:#fde8e0;--ok:#e2f1e6}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,var(--teal2),var(--teal));color:#fff;padding:28px 18px 22px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.eyebrow{font-family:Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:12px;opacity:.85}
+h1{margin:6px 0 4px;font-size:clamp(30px,6vw,48px);line-height:1.08}
+.sub{opacity:.92;max-width:720px}
+main{padding:22px 0 48px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px;box-shadow:0 8px 24px rgba(32,48,46,.06)}
+.banner{background:var(--warn);border:1px solid #ecd29a;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-family:Arial,sans-serif;font-size:14px}
+.banner.bad{background:var(--bad);border-color:#efb9a5}
+h2{margin:0 0 10px;font-size:24px}h3{margin:18px 0 8px;font-size:19px}
+label{display:block;font-family:Arial,sans-serif;font-size:14px;font-weight:700;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #c9bda2;border-radius:10px;background:#fff;font:16px Arial,sans-serif;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+button,.btn{display:inline-block;border:0;border-radius:999px;padding:12px 20px;background:var(--teal);color:#fff;font:700 15px Arial,sans-serif;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0}
+button.secondary,.btn.secondary{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+button.terra{background:var(--terra)}button:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#e9e0cd;color:var(--ink)}.tabs button.active{background:var(--terra);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.session{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;text-align:left;color:var(--ink);width:100%}
+.session small{font-family:Arial,sans-serif;color:var(--muted);display:block}
+.session .st{font-family:Arial,sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.selesai{border-color:#9fc7a9;background:var(--ok)}.terbuka{border-color:var(--teal)}.susulan{border-color:#e0a23c;background:var(--warn)}.terkunci,.terlewat{opacity:.55}
+.pill{display:inline-block;background:var(--soft);color:var(--teal2);border-radius:999px;padding:3px 11px;font:700 12px Arial,sans-serif;margin:2px 4px 2px 0}
+.prompt{background:#10201d;color:#f4efe2;border-radius:14px;padding:16px;font:16px/1.65 Arial,sans-serif;white-space:pre-wrap}
+.pre{white-space:pre-wrap;font-family:Arial,sans-serif;font-size:15px}
+.muted{color:var(--muted);font-family:Arial,sans-serif;font-size:14px}
+.msg{font-family:Arial,sans-serif;border-radius:12px;padding:12px 14px;margin:12px 0;display:none}
+.msg.show{display:block}.msg.ok{background:var(--ok)}.msg.err{background:var(--bad)}
+.timer{font:700 44px Arial,sans-serif;text-align:center;color:var(--teal2);margin:8px 0}
+.stage{text-align:center;font-family:Arial,sans-serif;font-weight:700;color:var(--terra)}
+.checks label{font-weight:400;display:flex;gap:9px;align-items:flex-start}.checks input{width:auto;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:30px;color:var(--teal2);display:block}
+.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);padding:0 0 34px}
+@media(max-width:640px){.card{padding:16px}button,.btn{width:100%;text-align:center}.tabs button{width:auto}.timer{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Speaking Lab — by Dedi Aco</div>
+<h1>Dashboard Dosen</h1>
+<div class="sub">Pemantauan <strong>fidelity/adherence praktik</strong>: penyelesaian sesi, durasi, mode teks, kendala teknis, dan praktik tambahan. Ini bukan engagement kelas dan bukan nilai mahasiswa.</div>
+</div></header>
+<main><div class="wrap">
+<div class="banner bad hidden" id="configBanner"><strong>Backend belum terhubung.</strong> Ganti alamat Web App di file ini dan index.html dengan URL yang sama (lihat PANDUAN pemasangan).</div>
+<section class="card" id="loginCard">
+<h2>Masuk dosen</h2>
+<p class="muted">PIN dosen diverifikasi server dan tidak disimpan di halaman ini. Sesi dashboard berlaku 2 jam.</p>
+<label for="pin">PIN dosen</label>
+<input id="pin" type="password" autocomplete="current-password">
+<div class="msg" id="loginMsg"></div>
+<button type="button" id="loginBtn">Masuk dashboard</button>
+</section>
+
+<section id="dash" class="hidden">
+<div class="card">
+<div class="row" style="justify-content:space-between">
+<div><h2 id="dashTitle">Ringkasan kohort</h2><p class="muted" id="dashMeta"></p></div>
+<div><button type="button" class="secondary" id="refreshBtn">Muat ulang</button>
+<button type="button" class="secondary" id="logoutBtn">Keluar</button></div>
+</div>
+<div class="statgrid" id="groupStats"></div>
+<p class="muted" id="totalsLine"></p>
+</div>
+
+<div class="card"><h2>Penyelesaian per minggu</h2>
+<div style="overflow-x:auto"><table id="weeklyTable"></table></div></div>
+
+<div class="card"><h2>Peserta tertinggal minggu ini</h2>
+<p class="muted">Peserta aktif dengan kurang dari 2 dari 3 sesi pada minggu berjalan. Gunakan untuk pengingat dan check-in yang setara kedua kelompok.</p>
+<div style="overflow-x:auto"><table id="behindTable"></table></div></div>
+
+<div class="card"><h2>Mode teks dan kendala teknis</h2>
+<div id="signals"></div></div>
+
+<div class="card"><h2>Peserta</h2>
+<div style="overflow-x:auto"><table id="participantTable"></table></div></div>
+
+<div class="card"><h2>Check-in dua mingguan</h2>
+<p class="muted">Catat hasil check-in minggu 2, 4, 6, atau 8. Satu baris final per peserta per minggu check-in.</p>
+<label for="ciCode">Kode peserta</label><select id="ciCode"></select>
+<label for="ciWeek">Minggu check-in</label>
+<select id="ciWeek"><option>2</option><option>4</option><option>6</option><option>8</option></select>
+<label for="ciObstacle">Kendala utama</label><textarea id="ciObstacle" maxlength="500"></textarea>
+<label for="ciFollowup">Tindak lanjut</label><textarea id="ciFollowup" maxlength="500"></textarea>
+<label for="ciBy">Diisi oleh</label><input id="ciBy" maxlength="80" placeholder="Nama/inisial peneliti atau asisten">
+<div class="msg" id="ciMsg"></div>
+<button type="button" id="ciBtn">Simpan check-in</button>
+</div>
+
+<div class="card"><h2>Ekspor CSV</h2>
+<p class="muted">Ringkasan per peserta siap digabung dengan data survei berdasarkan Kode_Peserta dan diolah di SPSS. Ekspor log memuat refleksi peserta — simpan dengan akses terbatas.</p>
+<button type="button" data-export="ringkasan">CSV ringkasan peserta (SPSS)</button>
+<button type="button" class="secondary" data-export="log">CSV log sesi</button>
+<button type="button" class="secondary" data-export="tambahan">CSV praktik tambahan</button>
+<div class="msg" id="exportMsg"></div>
+</div>
+</section>
+</div></main>
+<footer><div class="wrap">Dashboard ini tidak menampilkan audio, transkrip ChatGPT, atau akun peserta — data itu memang tidak dikumpulkan Speaking Lab.</div></footer>
+<script>
+'use strict';
+/* GANTI dengan URL Web App Apps Script Speaking Lab yang SAMA dengan index.html. */
+var BACKEND_URL = 'https://script.google.com/macros/s/AKfycbwjL8sJzr8TYGk90dPY-muy10uUkwDcrHR5dU6U70yFJC2Y-E873Rl4EAtwhbaAAdzxGQ/exec';
+var state={token:null,data:null,ciToken:null};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function showMsg(id,text,ok){var el=$(id);el.textContent=text;el.className='msg show '+(ok?'ok':'err');}
+function configured(){return BACKEND_URL.indexOf('GANTI_DENGAN')!==0&&/^https:\/\//.test(BACKEND_URL);}
+function api(action,payload){
+  if(!configured())return Promise.reject(new Error('Backend belum terhubung. Selesaikan pemasangan dulu.'));
+  var body=Object.assign({action:action},payload||{});
+  if(state.token&&!body.token)body.token=state.token;
+  return fetch(BACKEND_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json();})
+    .then(function(d){if(!d.ok)throw new Error(d.message||'Permintaan ditolak server.');return d;});
+}
+function clientToken(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);}
+if(!configured())$('configBanner').classList.remove('hidden');
+
+$('loginBtn').onclick=function(){
+  var pin=$('pin').value;
+  if(!pin){showMsg('loginMsg','Isi PIN dosen dulu.',false);return;}
+  $('loginBtn').disabled=true;
+  api('dosenMasuk',{pin:pin}).then(function(d){
+    $('pin').value='';state.token=d.token;
+    try{sessionStorage.setItem('speakingLabDosenToken',d.token);
+        sessionStorage.setItem('speakingLabDosenExp',d.expiresAt||'');}catch(e){}
+    return load();
+  }).catch(function(e){showMsg('loginMsg',e.message,false);})
+  .finally(function(){$('loginBtn').disabled=false;});
+};
+function load(){
+  return api('dosenRingkasan',{}).then(function(d){
+    state.data=d;state.ciToken=clientToken('checkin');
+    $('loginCard').classList.add('hidden');$('dash').classList.remove('hidden');
+    render(d);
+  });
+}
+$('refreshBtn').onclick=function(){load().catch(function(e){alert(e.message);});};
+$('logoutBtn').onclick=function(){
+  state.token=null;state.data=null;
+  try{sessionStorage.removeItem('speakingLabDosenToken');sessionStorage.removeItem('speakingLabDosenExp');}catch(e){}
+  $('dash').classList.add('hidden');$('loginCard').classList.remove('hidden');
+};
+function countsHtml(obj,empty){
+  var keys=Object.keys(obj||{});
+  if(!keys.length)return '<p class="muted">'+esc(empty)+'</p>';
+  return '<table><tr><th>Jenis</th><th>Jumlah</th></tr>'+keys.sort().map(function(k){
+    return '<tr><td>'+esc(k)+'</td><td>'+obj[k]+'</td></tr>';}).join('')+'</table>';
+}
+function render(d){
+  $('dashTitle').textContent='Ringkasan kohort'+(d.namaKohort?' — '+d.namaKohort:'');
+  $('dashMeta').textContent='Mulai '+(d.startDate||'belum diatur')+' · hari ini '+d.today+
+    ' · minggu berjalan '+(d.currentWeek===0?'belum mulai':d.currentWeek>8?'program selesai':d.currentWeek)+
+    ' · target sampai saat ini '+d.dueSessions+' sesi per peserta. '+(d.statusRiset||'');
+  $('groupStats').innerHTML=['Experimental','Control'].map(function(g){
+    var a=d.groups[g];
+    return '<div class="stat"><span class="muted">'+(g==='Experimental'?'Eksperimen':'Kontrol')+
+      ' · '+a.participants+' peserta aktif</span><b>'+a.percent+'%</b>'+
+      '<span class="muted">'+a.completed+' dari '+a.target+' sesi · rata-rata durasi '+a.avgDuration+
+      ' menit'+(g==='Experimental'?' · mode teks '+a.textCount:'')+
+      ' · praktik tambahan '+a.extraCount+' kali ('+a.extraMinutes+' menit)</span></div>';
+  }).join('');
+  $('totalsLine').textContent='Total log sesi '+d.totalLogs+' · praktik tambahan '+d.totalExtras+
+    ' · check-in tercatat '+d.totalCheckins+'. Label: '+d.label+'.';
+  $('weeklyTable').innerHTML='<tr><th>Minggu</th><th>Eksperimen</th><th>Rata-rata durasi</th><th>Mode teks</th><th>Kontrol</th><th>Rata-rata durasi</th></tr>'+
+    d.weekly.map(function(w){
+      return '<tr><td>'+w.week+'</td><td>'+w.Experimental.logs+'/'+w.Experimental.target+
+        ' ('+w.Experimental.percent+'%)</td><td>'+w.Experimental.avgDuration+' mnt</td><td>'+
+        w.Experimental.text+'</td><td>'+w.Control.logs+'/'+w.Control.target+' ('+
+        w.Control.percent+'%)</td><td>'+w.Control.avgDuration+' mnt</td></tr>';
+    }).join('');
+  $('behindTable').innerHTML='<tr><th>Kode</th><th>Nama</th><th>Kelompok</th><th>Sesi minggu ini</th><th>Total selesai</th></tr>'+
+    (d.behind.length?d.behind.map(function(p){
+      return '<tr><td>'+esc(p.code)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.group)+
+        '</td><td>'+p.thisWeek+'/3</td><td>'+p.completed+'/'+p.target+'</td></tr>';
+    }).join(''):'<tr><td colspan="5">Tidak ada peserta tertinggal menurut ambang ini.</td></tr>');
+  $('signals').innerHTML='<h3>Alasan mode teks (eksperimen)</h3>'+
+    countsHtml(d.textReasons,'Belum ada sesi mode teks.')+
+    '<h3>Kendala teknis tercatat</h3>'+countsHtml(d.obstacles,'Belum ada kendala teknis tercatat.');
+  $('participantTable').innerHTML='<tr><th>Kode</th><th>Nama</th><th>Kelompok</th><th>Selesai</th><th>%</th><th>Rata-rata durasi</th><th>Mode teks</th><th>Tambahan</th><th>Check-in</th><th>Log terakhir</th></tr>'+
+    d.participants.map(function(p){
+      return '<tr><td>'+esc(p.code)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.group)+'</td><td>'+
+        p.completed+'/'+p.target+'</td><td>'+p.percent+'%</td><td>'+p.avgDuration+' mnt</td><td>'+
+        p.textCount+'</td><td>'+p.extraCount+' kali · '+p.extraMinutes+' mnt</td><td>'+
+        esc((p.checkins||[]).join(', ')||'–')+'</td><td>'+esc((p.lastLog||'–').slice(0,16).replace('T',' '))+'</td></tr>';
+    }).join('');
+  $('ciCode').innerHTML=d.participants.map(function(p){
+    return '<option value="'+esc(p.code)+'">'+esc(p.code)+' — '+esc(p.name)+' ('+esc(p.group)+')</option>';
+  }).join('');
+}
+$('ciBtn').onclick=function(){
+  var payload={clientToken:state.ciToken,code:$('ciCode').value,week:Number($('ciWeek').value),
+    obstacle:$('ciObstacle').value.trim(),followup:$('ciFollowup').value.trim(),by:$('ciBy').value.trim()};
+  if(!payload.code){showMsg('ciMsg','Belum ada peserta aktif.',false);return;}
+  $('ciBtn').disabled=true;
+  api('dosenCheckin',payload).then(function(d){
+    showMsg('ciMsg',d.message,true);state.ciToken=clientToken('checkin');
+    $('ciObstacle').value='';$('ciFollowup').value='';return load();
+  }).catch(function(e){showMsg('ciMsg',e.message,false);})
+  .finally(function(){$('ciBtn').disabled=false;});
+};
+Array.prototype.forEach.call(document.querySelectorAll('[data-export]'),function(btn){
+  btn.onclick=function(){
+    btn.disabled=true;
+    api('dosenEkspor',{jenis:btn.getAttribute('data-export')}).then(function(d){
+      var blob=new Blob(['\ufeff'+d.csv],{type:'text/csv;charset=utf-8'});
+      var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=d.filename;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      showMsg('exportMsg','CSV terunduh: '+d.filename,true);
+    }).catch(function(e){showMsg('exportMsg',e.message,false);})
+    .finally(function(){btn.disabled=false;});
+  };
+});
+(function(){
+  try{
+    var token=sessionStorage.getItem('speakingLabDosenToken');
+    var exp=sessionStorage.getItem('speakingLabDosenExp');
+    if(token&&configured()&&(!exp||Date.now()<Date.parse(exp))){
+      state.token=token;
+      load().catch(function(){state.token=null;sessionStorage.removeItem('speakingLabDosenToken');});
+    }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
