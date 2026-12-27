@@ -53,7 +53,6 @@ footer{font-family:Arial,sans-serif;font-size:13px;color:var(--muted);padding:0 
 <div class="sub">by Dedi Aco — tugas, prompt, timer, dan log praktik untuk mahasiswa Elementary English Speaking (CEFR A1–A2). Berlatihlah 3 sesi per minggu, 20–30 menit per sesi, di luar kelas.</div>
 </div></header>
 <main><div class="wrap">
-<div class="banner" id="statusBanner">Memuat status riset…</div>
 <div class="banner bad hidden" id="configBanner"><strong>Backend belum terhubung.</strong> Dosen perlu mengganti alamat Web App di file ini terlebih dahulu (lihat PANDUAN pemasangan). Halaman ini belum bisa dipakai masuk.</div>
 
 <section class="card" id="authCard">
@@ -153,10 +152,9 @@ function clientToken(prefix){
 /* ---------- status & auth ---------- */
 function loadStatus(){
   if(!configured()){ $('configBanner').classList.remove('hidden');
-    $('statusBanner').textContent='Mode uji/pilot — persetujuan etik sedang diajukan. Data asli hanya dikumpulkan setelah persetujuan etik terbit dan izin institusi jelas.'; return; }
+return; }
   api('status',{}).then(function(d){
-    $('statusBanner').textContent=(d.namaKohort?d.namaKohort+' · ':'')+(d.statusRiset||'Status riset belum diatur dosen.');
-  }).catch(function(){ $('statusBanner').textContent='Mode uji/pilot — persetujuan etik sedang diajukan. Data asli hanya dikumpulkan setelah persetujuan etik terbit.'; });
+  }).catch(function(){});
 }
 function setMode(mode){
   state.mode=mode;
@@ -186,7 +184,6 @@ function enter(d){
   try{ sessionStorage.setItem('speakingLabToken',state.token);
        sessionStorage.setItem('speakingLabExp',d.expiresAt||''); }catch(e){}
   $('authCard').classList.add('hidden'); $('home').classList.remove('hidden');
-  if(d.statusRiset) $('statusBanner').textContent=(d.namaKohort?d.namaKohort+' · ':'')+d.statusRiset;
   renderHome(d);
 }
 function renderHome(d){
